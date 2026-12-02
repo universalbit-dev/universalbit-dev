@@ -32,7 +32,6 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Verify Snyk token exists
         run: |
@@ -42,13 +41,21 @@ jobs:
           fi
 
       - name: Install dependencies
-        run: npm ci
+        if: hashFiles('package.json') != ''
+        run: |
+          if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then
+            npm ci
+          elif [ -f yarn.lock ]; then
+            yarn install --frozen-lockfile
+          else
+            npm install
+          fi
 
       - name: Run Snyk test
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: npx --yes snyk@latest test --severity-threshold=medium --sarif-file-output=snyk.sarif
+        run: npx --yes snyk@latest test --all-projects --severity-threshold=medium --sarif-file-output=snyk.sarif
 
       - name: Upload SARIF to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
@@ -59,6 +66,6 @@ jobs:
 
       - name: Monitor project in Snyk
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
-        run: npx --yes snyk@latest monitor
+        run: npx --yes snyk@latest monitor --all-projects
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
