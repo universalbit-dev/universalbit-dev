@@ -34,21 +34,25 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
+      - name: Verify Snyk token exists
+        run: |
+          if [ -z "${{ secrets.SNYK_TOKEN }}" ]; then
+            echo "SNYK_TOKEN secret is not set"
+            exit 1
+          fi
+
       - name: Install dependencies
         run: npm ci
 
       - name: Run Snyk test
-        uses: snyk/actions/node@v1.0.0
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        with:
-          args: --severity-threshold=medium --sarif-file-output=snyk.sarif
-          command: test
+        run: npx --yes snyk@latest test --severity-threshold=medium --sarif-file-output=snyk.sarif
 
       - name: Upload SARIF to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
-        if: always()
+        if: always() && hashFiles('snyk.sarif') != ''
         with:
           sarif_file: snyk.sarif
           wait-for-processing: true
