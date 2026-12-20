@@ -182,7 +182,7 @@ The **ORANGE** zone in IPFire acts as a DMZ (De-Militarised Zone).
 
 | Setting | Value |
 |---------|-------|
-| Use ISP-assigned DNS | ❌ Disabled |
+| Use ISP-assigned DNS | ✅ Enabled |
 | Protocol for DNS queries | TLS |
 | Safe Search | ✅ Enabled |
 | YouTube in Safe Search | ✅ Enabled |
