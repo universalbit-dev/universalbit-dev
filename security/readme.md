@@ -93,7 +93,7 @@ Internet
 > - `192.168.1.1` is reserved as the gateway/router IP.
 > - Keep DHCP pools non-overlapping if optional segmented scopes are enabled.
 > - Use static DHCP reservations for infrastructure nodes (IPFire, Pi-hole, APs).
-> - Do **not** run multiple DHCP servers on the same subnet unless strictly coordinated.
+> - Do **not** run multiple DHCP servers on the same subnet unless strictly coordinated. 
 ---
 
 
@@ -137,65 +137,22 @@ The **ORANGE** zone in IPFire acts as a DMZ (De-Militarised Zone).
 |----------|-------|
 | Role | Hardened firewall, DoT recursor, IDS |
 | Zones | RED · GREEN · ORANGE · BLUE |
-| IDS | Enabled on **all** zones |
-| DNS Protocol | TLS (Recursor Mode) |
+| IDS | ✅ Enabled | **all** zones |
+| DNS Protocol | UDP (Recursor Mode) |
 | DNS Forwarders | IPFire TLS DNS list (see below) |
 
-### ThinClient #02 — Pi-hole
 
-[📥 Installation Guide](https://docs.pi-hole.net/main/basic-install/)
-
-| Property | Value |
-|----------|-------|
-| Role | DNS sinkhole, ad/tracker/URL filter |
-| Upstream DNS | IPFire DoT recursor (local) |
-| Blocklist | Steven Black lists (curated) |
-| Layer 3 inspection | ❌ Not applicable — DNS filtering only |
-| Admin UI | Restrict to management VLAN / specific IP |
-
----
-
-## IPFire Customization — The Shield
-
-### Firewall — DMZ Rule
-
-| Setting | Value |
-|---------|-------|
-| Zone | ORANGE |
-| Incoming traffic rule | REJECT all unsolicited inbound traffic |
-
----
-
-### IDS — Intrusion Detection System (Suricata)
-
-| Setting | Value |
-|---------|-------|
-| Status | ✅ Enabled |
-| Applicable zones | RED · GREEN · ORANGE · BLUE |
-| Ruleset | Updated Community Rules |
-
-> **Tip:** Regularly update IDS rulesets via the IPFire web UI (`IPS → Update`) to catch emerging threats.
-
----
-
-### DNS Configuration — DoT (Recursor Mode)
+### DNS Configuration — (Recursor Mode) 
 
 | Setting | Value |
 |---------|-------|
 | Use ISP-assigned DNS | ✅ Enabled |
-| Protocol for DNS queries | TLS |
+| Protocol for DNS queries | UDP |
 | Safe Search | ✅ Enabled |
 | YouTube in Safe Search | ✅ Enabled |
 | QNAME Minimisation | Standard |
 
----
-
-![Domain Name System Diagram](https://raw.githubusercontent.com/universalbit-dev/universalbit-dev/main/docs/assets/images/Domain_Name_System.png)
-
----
-
-## DNS Forwarder — IPFire TLS DNS List
-
+### DNS Forwarders  —
 All upstream resolvers use **DNS-over-TLS (DoT)** on port 853.  
 Privacy-focused, censorship-resistant providers are preferred.
 
@@ -229,6 +186,42 @@ Privacy-focused, censorship-resistant providers are preferred.
 > **Tip:** Use at least 3–5 diverse providers to avoid single-provider dependency. Prefer non-profit / European providers for GDPR-aligned privacy guarantees.
 
 ---
+
+## IPFire Customization — The Shield
+
+### Firewall — DMZ Rule
+
+| Setting | Value |
+|---------|-------|
+| Zone | ORANGE |
+| Incoming traffic rule | REJECT all unsolicited inbound traffic |
+
+---
+
+### IDS — Intrusion Detection System (Suricata)
+
+| Setting | Value |
+|---------|-------|
+| Status | ✅ Enabled |
+| Applicable zones | RED · GREEN · ORANGE · BLUE |
+| Ruleset | Updated Community Rules |
+
+> **Tip:** Regularly update IDS rulesets via the IPFire web UI (`IPS → Update`) to catch emerging threats.
+
+---
+
+
+### ThinClient #02 — Pi-hole
+
+[📥 Installation Guide](https://docs.pi-hole.net/main/basic-install/)
+
+| Property | Value |
+|----------|-------|
+| Role | DNS sinkhole, ad/tracker/URL filter |
+| Upstream DNS | IPFire DoT recursor (local) |
+| Blocklist | Steven Black lists (curated) |
+| Layer 3 inspection | ❌ Not applicable — DNS filtering only |
+| Admin UI | Restrict to management VLAN / specific IP |
 
 ## Pi-hole Configuration — The Filter
 
