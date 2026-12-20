@@ -157,21 +157,17 @@ This repository utilizes a **Shared Repository** design pattern. Below is an ove
 ### 🟢 Advantages
 * **Efficient Data Sharing:** Provides a highly efficient way to share large amounts of data across different parts of the system.
 * **Decoupled Logic:** A subsystem does not have to worry about how data is produced or used by other subsystems.
-* **Centralized Management:** Simplifies the administration of backups, security, access control, and error recovery in one central place.
-* **High Extensibility:** Makes it easy to scale the ecosystem by adding new subsystems without disrupting existing ones.
 
 ### 🔴 Disadvantages
 * **Performance Compromises:** Subsystems must agree on a unified, compromise data model, which can negatively impact the performance of individual components.
-* **High Evolution Cost:** Adopting a new data model is difficult and costly. If changes are made, the entire repository must be modified and all subsystems must be updated.
 * **Generic Policies:** Centralizing backup and security fails to address the unique, highly specific requirements of certain subsystems.
-* **Scaling Bottlenecks:** It is difficult to efficiently distribute the repository across multiple physical machines while keeping it logically centralized, often leading to redundancy and data consistency issues.
 ---
 
 ## Support UniversalBit
 You can support the **UniversalBit** project by:
 - **Donating**: Your contributions help us maintain and expand these open-source projects.  
   Donate directly using the options provided in the [Support UniversalBit](https://github.com/universalbit-dev/universalbit-dev/tree/main/support) section.
-- **Sharing**: Spread the word about UniversalBit and its projects to help grow our community.
+- **Sharing**: Spread the word about UniversalBit and its projects to help grow our community. 
 - **Contributing**: Submit code, ideas, or feedback through pull requests or discussions.
 
 Thank you for helping us build and sustain innovative projects for the open-source community!
