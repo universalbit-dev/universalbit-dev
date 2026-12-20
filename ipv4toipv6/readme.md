@@ -59,13 +59,6 @@ For additional details, visit the [Hurricane Electric Wikipedia page](https://en
    - For more details, explore [IPv6 Technology](https://en.wikipedia.org/wiki/IPv6).
 ---
 
-### HE Available Configurations
-   - Displays an image showcasing the available configurations provided by Hurricane Electric.
-
-     <img src="https://github.com/universalbit-dev/universalbit-dev/blob/main/ipv4toipv6/images/he_net_interfaces.png" width="80%"></img>
-
----
-
 ## 📢 Support the UniversalBit Project
 Help us grow and continue innovating!  
 - [Support the UniversalBit Project](https://github.com/universalbit-dev/universalbit-dev/tree/main/support)  
