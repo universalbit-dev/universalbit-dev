@@ -45,7 +45,7 @@ Internet
 **Traffic flow — DNS query lifecycle:**
 
 1. Client issues a DNS query → routed to **Pi-hole**.
-2. Pi-hole checks its Gravity blocklist; if not blocked → forwards to **IPFire DoT recursor**.
+2. Pi-hole checks its Gravity blocklist; if not blocked → forwards to **IPFire recursor**.
 3. IPFire resolves over **TLS** via a curated upstream forwarder list.
 4. All packets pass through IPFire's **stateful firewall** and **IDS** before reaching the internet.
 
@@ -96,8 +96,6 @@ Internet
 > - Do **not** run multiple DHCP servers on the same subnet unless strictly coordinated. 
 ---
 
-
-
 ## Wifi
 
 **Centralized SSID:** single unified name for 2.4 GHz / 5 GHz enables seamless client handoff.
@@ -135,12 +133,11 @@ The **ORANGE** zone in IPFire acts as a DMZ (De-Militarised Zone).
 
 | Property | Value |
 |----------|-------|
-| Role | Hardened firewall, DoT recursor, IDS |
+| Role | Hardened firewall, DoT forwarders, IDS |
 | Zones | RED · GREEN · ORANGE · BLUE |
 | IDS | ✅ Enabled | **all** zones |
 | DNS Protocol | UDP (Recursor Mode) |
 | DNS Forwarders | IPFire TLS DNS list (see below) |
-
 
 ### DNS Configuration — (Recursor Mode) 
 
@@ -218,7 +215,7 @@ Privacy-focused, censorship-resistant providers are preferred.
 | Property | Value |
 |----------|-------|
 | Role | DNS sinkhole, ad/tracker/URL filter |
-| Upstream DNS | IPFire DoT recursor (local) |
+| Upstream DNS | IPFire recursor (local) |
 | Blocklist | Steven Black lists (curated) |
 | Layer 3 inspection | ❌ Not applicable — DNS filtering only |
 | Admin UI | Restrict to management VLAN / specific IP |
@@ -227,10 +224,9 @@ Privacy-focused, censorship-resistant providers are preferred.
 
 | Setting | Value |
 |---------|-------|
-| Upstream DNS | IPFire DoT recursor (local, `192.168.1.121`) |
+| Upstream DNS | IPFire recursor (local) |
 | Gravity blocklist | Steven Black URL list (ads + malware + social) |
-| Layer 3 inspection | ❌ DNS filtering only — no packet inspection |
-| DHCP role | Optional; defer to router or IPFire if preferred |
+| DHCP role | ❌ Disabled |
 
 > **Tip:** Add supplemental blocklists such as [oisd.nl](https://oisd.nl) or [hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists) in Pi-hole's Gravity to broaden coverage without impacting performance.
 
@@ -245,7 +241,7 @@ Privacy-focused, censorship-resistant providers are preferred.
 | **Scalability** | LAN01/LAN05 switch ports support additional APs without touching core security topology |
 | **Throughput** | APs hardwired via RJ45 maintain maximum Wi-Fi backhaul speed |
 | **Seamless roaming** | Unified SSID across router, extenders, and APs enables seamless 2.4 G / 5 G handoff |
-| **Encrypted DNS** | All upstream resolution uses DNS-over-TLS — no plaintext DNS leaving the network |
+| **Encrypted Forwarders DNS** | All upstream resolution uses DNS-over-TLS — no plaintext DNS leaving the network |
 | **Threat detection** | Suricata IDS covers all four IPFire zones, logging and alerting on known signatures |
 
 > **Design philosophy:** This configuration balances **Micro-networking** (low latency for multimedia / real-time traffic) with **Macro-networking** (high security via TLS forwarding, IDS, and DNS sinkholing).
